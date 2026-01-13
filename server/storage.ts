@@ -1,38 +1,62 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import {
+  news, programs, faculty, inquiries,
+  type News, type InsertNews,
+  type Program, type InsertProgram,
+  type Faculty, type InsertFaculty,
+  type Inquiry, type InsertInquiry
+} from "@shared/schema";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getNews(): Promise<News[]>;
+  getNewsItem(id: number): Promise<News | undefined>;
+  getPrograms(): Promise<Program[]>;
+  getFaculty(): Promise<Faculty[]>;
+  createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
+  // Admin/Seed methods
+  createNews(item: InsertNews): Promise<News>;
+  createProgram(item: InsertProgram): Promise<Program>;
+  createFaculty(item: InsertFaculty): Promise<Faculty>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async getNews(): Promise<News[]> {
+    return await db.select().from(news).orderBy(desc(news.date));
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getNewsItem(id: number): Promise<News | undefined> {
+    const [item] = await db.select().from(news).where(eq(news.id, id));
+    return item;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getPrograms(): Promise<Program[]> {
+    return await db.select().from(programs);
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async getFaculty(): Promise<Faculty[]> {
+    return await db.select().from(faculty);
+  }
+
+  async createInquiry(item: InsertInquiry): Promise<Inquiry> {
+    const [inquiry] = await db.insert(inquiries).values(item).returning();
+    return inquiry;
+  }
+
+  async createNews(item: InsertNews): Promise<News> {
+    const [newItem] = await db.insert(news).values(item).returning();
+    return newItem;
+  }
+
+  async createProgram(item: InsertProgram): Promise<Program> {
+    const [newItem] = await db.insert(programs).values(item).returning();
+    return newItem;
+  }
+
+  async createFaculty(item: InsertFaculty): Promise<Faculty> {
+    const [newItem] = await db.insert(faculty).values(item).returning();
+    return newItem;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
