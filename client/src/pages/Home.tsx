@@ -15,10 +15,19 @@ import {
   Library,
   Dumbbell,
   Wifi,
+  Briefcase,
+  TrendingUp,
+  GraduationCap,
+  Building,
+  Camera,
+  Music,
+  Palette,
+  Trophy,
+  Users2,
 } from "lucide-react";
 import { format } from "date-fns";
 import { Carousel, CarouselApi, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
@@ -150,30 +159,60 @@ export default function Home() {
         </Carousel>
       </section>
 
-      {/* Floating Buttons (right side) */}
-      <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden sm:flex flex-col gap-3">
-        <button
-          type="button"
-          className="px-4 py-3 rounded-full bg-secondary text-primary font-bold shadow-lg hover:bg-white transition-colors text-sm"
-        >
-          Admission Enquiry
-        </button>
-        <button
-          type="button"
-          className="px-4 py-3 rounded-full bg-primary text-white font-bold shadow-lg border border-secondary/30 hover:bg-primary/90 transition-colors text-sm"
-        >
-          Apply Now
-        </button>
+      {/* Floating Buttons (right side) - Vertical Tab Style */}
+      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 hidden sm:flex flex-col gap-0">
+        <FloatingTabButton
+          label="Admission Enquiry"
+          href="/contact"
+        />
+        <FloatingTabButton
+          label="Apply Now"
+          href="/admissions"
+        />
       </div>
 
-      {/* Stats Section */}
-      <section className="py-20 bg-white">
+      {/* Animated Statistics Section */}
+      <section className="py-20 bg-gradient-to-b from-white to-muted/30">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <StatCard icon={Users} number="25,000+" label="Total Strength" />
-            <StatCard icon={School} number="1,250+" label="Faculty Strength" />
-            <StatCard icon={BookOpen} number="120+" label="Programs" />
-            <StatCard icon={Award} number="98%" label="Placements (Top Cos.)" />
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">
+              Our Achievements
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Numbers that reflect our commitment to excellence and student success
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+            <AnimatedStatCard
+              icon={Briefcase}
+              targetValue={27500}
+              suffix="+"
+              label="Students Placed"
+              duration={2000}
+            />
+            <AnimatedStatCard
+              icon={TrendingUp}
+              targetValue={1.8}
+              suffix="Cr"
+              prefix="₹"
+              label="Maximum Package"
+              duration={2000}
+              isDecimal={true}
+            />
+            <AnimatedStatCard
+              icon={Building}
+              targetValue={1200}
+              suffix="+"
+              label="Companies Visiting"
+              duration={2000}
+            />
+            <AnimatedStatCard
+              icon={GraduationCap}
+              targetValue={45000}
+              suffix="+"
+              label="Successful Alumni"
+              duration={2000}
+            />
           </div>
         </div>
       </section>
@@ -187,7 +226,7 @@ export default function Home() {
               subtitle="A quick look at the recognitions and affiliations that reinforce our commitment to quality education."
               className="mb-0"
             />
-          </div>
+        </div>
 
           <div className="marquee rounded-xl border bg-white">
             <div className="marquee-track py-6 px-6 gap-8">
@@ -207,6 +246,88 @@ export default function Home() {
           <p className="text-xs text-muted-foreground mt-3">
             Tip: hover to pause.
           </p>
+        </div>
+      </section>
+
+      {/* Company Tie-up Partners */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+            <SectionHeader
+              title="Our Recruiting Partners"
+              subtitle="Leading companies that frequently recruit from our campus"
+              className="mb-0"
+            />
+            <Link href="/campus-life">
+              <Button variant="outline" className="w-fit">
+                View All Partners <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
+            {[
+              { name: "TCS", domain: "tcs.com" },
+              { name: "Infosys", domain: "infosys.com" },
+              { name: "Wipro", domain: "wipro.com" },
+              { name: "Accenture", domain: "accenture.com" },
+              { name: "Microsoft", domain: "microsoft.com" },
+              { name: "Google", domain: "google.com" },
+              { name: "Amazon", domain: "amazon.com" },
+              { name: "IBM", domain: "ibm.com" },
+              { name: "Cognizant", domain: "cognizant.com" },
+              { name: "Capgemini", domain: "capgemini.com" },
+              { name: "Tech Mahindra", domain: "techmahindra.com" },
+              { name: "HCL", domain: "hcl.com" },
+            ].map((company) => (
+              <CompanyLogoCard key={company.name} name={company.name} domain={company.domain} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* College Activities Sneak-peak */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+            <SectionHeader
+              title="Campus Activities"
+              subtitle="A glimpse into the vibrant student life and events on campus"
+              className="mb-0"
+            />
+            <Link href="/campus-life">
+              <Button variant="outline" className="w-fit">
+                Explore All Activities <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <ActivityCard
+              icon={Trophy}
+              title="Sports & Competitions"
+              description="Annual sports meet, inter-college tournaments, and fitness programs"
+              imageUrl="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800&auto=format&fit=crop"
+            />
+            <ActivityCard
+              icon={Music}
+              title="Cultural Events"
+              description="Music festivals, dance performances, drama, and cultural celebrations"
+              imageUrl="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800&auto=format&fit=crop"
+            />
+            <ActivityCard
+              icon={Palette}
+              title="Arts & Exhibitions"
+              description="Art galleries, photography contests, and creative showcases"
+              imageUrl="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=800&auto=format&fit=crop"
+            />
+            <ActivityCard
+              icon={Users2}
+              title="Student Clubs"
+              description="Tech clubs, debate society, entrepreneurship cell, and more"
+              imageUrl="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop"
+            />
+          </div>
         </div>
       </section>
 
@@ -374,14 +495,188 @@ export default function Home() {
   );
 }
 
-function StatCard({ icon: Icon, number, label }: { icon: any, number: string, label: string }) {
+// Floating Tab Button Component
+function FloatingTabButton({
+  label,
+  href,
+}: {
+  label: string;
+  href: string;
+}) {
   return (
-    <div className="text-center p-6 rounded-lg hover:bg-gray-50 transition-colors group">
+    <Link href={href}>
+      <div
+        className={cn(
+          "flex items-center justify-center",
+          "w-12 h-36 cursor-pointer",
+          "bg-secondary text-primary",
+          "rounded-l-md shadow-md hover:shadow-lg transition-shadow"
+        )}
+      >
+        <span
+          className="font-bold text-[11px] uppercase tracking-widest"
+          style={{
+            writingMode: "vertical-rl",
+            textOrientation: "upright",
+            transform: "rotate(180deg)",
+          }}
+        >
+          {label}
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+// Animated Stat Card Component
+function AnimatedStatCard({
+  icon: Icon,
+  targetValue,
+  label,
+  suffix = "",
+  prefix = "",
+  duration = 2000,
+  isDecimal = false,
+}: {
+  icon: any;
+  targetValue: number;
+  label: string;
+  suffix?: string;
+  prefix?: string;
+  duration?: number;
+  isDecimal?: boolean;
+}) {
+  const [displayValue, setDisplayValue] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAnimated) {
+            setHasAnimated(true);
+            animateValue(0, targetValue, duration);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => {
+      if (cardRef.current) {
+        observer.unobserve(cardRef.current);
+      }
+    };
+  }, [targetValue, duration, hasAnimated]);
+
+  const animateValue = (start: number, end: number, duration: number) => {
+    const startTime = performance.now();
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const current = start + (end - start) * easeOutQuart;
+      setDisplayValue(current);
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+    requestAnimationFrame(animate);
+  };
+
+  const formatValue = () => {
+    if (isDecimal) {
+      return displayValue.toFixed(1);
+    }
+    return Math.floor(displayValue).toLocaleString("en-IN");
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      className="text-center p-6 rounded-xl bg-white border border-border hover:shadow-lg transition-all duration-300 group"
+    >
       <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/5 text-primary mb-4 group-hover:bg-primary group-hover:text-secondary transition-colors duration-300">
         <Icon className="h-8 w-8" />
       </div>
-      <div className="text-4xl font-serif font-bold text-primary mb-2">{number}</div>
-      <div className="text-muted-foreground font-medium uppercase tracking-wide text-xs">{label}</div>
+      <div className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">
+        {prefix}
+        {formatValue()}
+        {suffix}
+      </div>
+      <div className="text-muted-foreground font-medium uppercase tracking-wide text-xs">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+// Company Logo Card Component
+function CompanyLogoCard({ name, domain }: { name: string; domain: string }) {
+  const [imageError, setImageError] = useState(false);
+  const logoUrl = `https://logo.clearbit.com/${domain}`;
+
+  return (
+    <div className="group relative aspect-square bg-white border border-border rounded-lg p-4 flex items-center justify-center hover:shadow-lg transition-all duration-300 hover:border-primary/30 overflow-hidden">
+      {!imageError ? (
+        <img
+          src={logoUrl}
+          alt={name}
+          className="w-full h-full object-contain p-2 grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100"
+          onError={() => setImageError(true)}
+        />
+      ) : (
+        <div className="text-center p-2">
+          <div className="text-sm md:text-base font-bold text-primary group-hover:text-secondary transition-colors">
+            {name}
+          </div>
+        </div>
+      )}
+      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 rounded-lg transition-colors" />
+    </div>
+  );
+}
+
+// Activity Card Component
+function ActivityCard({
+  icon: Icon,
+  title,
+  description,
+  imageUrl,
+}: {
+  icon: any;
+  title: string;
+  description: string;
+  imageUrl: string;
+}) {
+  return (
+    <div className="group relative rounded-xl overflow-hidden border border-border bg-white shadow-sm hover:shadow-lg transition-all duration-300">
+      <div className="relative h-48 overflow-hidden">
+        <img
+          src={imageUrl}
+          alt={title}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
+        <div className="absolute top-4 left-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-white/20 backdrop-blur-sm text-white">
+            <Icon className="h-6 w-6" />
+          </div>
+        </div>
+      </div>
+      <div className="p-5">
+        <h3 className="text-lg font-serif font-bold text-primary mb-2 group-hover:text-secondary transition-colors">
+          {title}
+        </h3>
+        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+          {description}
+        </p>
+      </div>
     </div>
   );
 }
