@@ -1,9 +1,14 @@
-import { pgTable, text, serial, timestamp } from "drizzle-orm/pg-core";
+import {
+  mysqlTable,
+  int,
+  text,
+  timestamp,
+} from "drizzle-orm/mysql-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const news = pgTable("news", {
-  id: serial("id").primaryKey(),
+export const news = mysqlTable("news", {
+  id: int("id").autoincrement().primaryKey(),
   title: text("title").notNull(),
   content: text("content").notNull(),
   date: timestamp("date").defaultNow().notNull(),
@@ -11,16 +16,16 @@ export const news = pgTable("news", {
   imageUrl: text("image_url").notNull(),
 });
 
-export const programs = pgTable("programs", {
-  id: serial("id").primaryKey(),
+export const programs = mysqlTable("programs", {
+  id: int("id").autoincrement().primaryKey(),
   title: text("title").notNull(),
   description: text("description").notNull(),
   department: text("department").notNull(),
   degreeLevel: text("degree_level").notNull(),
 });
 
-export const faculty = pgTable("faculty", {
-  id: serial("id").primaryKey(),
+export const faculty = mysqlTable("faculty", {
+  id: int("id").autoincrement().primaryKey(),
   name: text("name").notNull(),
   title: text("title").notNull(),
   department: text("department").notNull(),
@@ -28,8 +33,8 @@ export const faculty = pgTable("faculty", {
   imageUrl: text("image_url").notNull(),
 });
 
-export const inquiries = pgTable("inquiries", {
-  id: serial("id").primaryKey(),
+export const inquiries = mysqlTable("inquiries", {
+  id: int("id").autoincrement().primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull(),
   subject: text("subject").notNull(),

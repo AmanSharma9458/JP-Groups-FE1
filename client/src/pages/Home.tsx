@@ -2,58 +2,261 @@ import { useNews } from "@/hooks/use-university-data";
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/SectionHeader";
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, Users, Globe, Award, Calendar } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Users,
+  Globe,
+  Award,
+  Calendar,
+  School,
+  Building2,
+  Microscope,
+  Library,
+  Dumbbell,
+  Wifi,
+} from "lucide-react";
 import { format } from "date-fns";
+import { Carousel, CarouselApi, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { useEffect, useMemo, useState } from "react";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const { data: newsItems, isLoading } = useNews();
+  const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
+
+  const heroSlides = useMemo(
+    () => [
+      {
+        imageUrl:
+          "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2400&auto=format&fit=crop",
+        kicker: "Admissions Open",
+        title: "Knowledge for a Changing World",
+        subtitle:
+          "Join a community of scholars dedicated to excellence, innovation, and global impact.",
+        ctaPrimary: { label: "Apply Now", href: "/admissions" },
+        ctaSecondary: { label: "Explore Programs", href: "/academics" },
+      },
+      {
+        imageUrl:
+          "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2400&auto=format&fit=crop",
+        kicker: "Career & Placements",
+        title: "Industry-ready learning",
+        subtitle:
+          "Strong industry partnerships, hands-on projects, and dedicated career support from day one.",
+        ctaPrimary: { label: "Career Centre", href: "/campus-life" },
+        ctaSecondary: { label: "Contact Us", href: "/contact" },
+      },
+      {
+        imageUrl:
+          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2400&auto=format&fit=crop",
+        kicker: "Research & Innovation",
+        title: "Rising through the ranks",
+        subtitle:
+          "A culture of research with modern labs, global collaborations, and impactful publications.",
+        ctaPrimary: { label: "Explore Academics", href: "/academics" },
+        ctaSecondary: { label: "News & Events", href: "/news" },
+      },
+    ],
+    []
+  );
+
+  useEffect(() => {
+    if (!carouselApi) return;
+    const interval = window.setInterval(() => {
+      carouselApi.scrollNext();
+    }, 6500);
+    return () => window.clearInterval(interval);
+  }, [carouselApi]);
 
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
-        {/* Academic campus architecture */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ 
-            backgroundImage: `url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1920&auto=format&fit=crop')` 
-          }}
+      <section className="relative h-[85vh] overflow-hidden -mt-20">
+        <Carousel
+          setApi={setCarouselApi}
+          opts={{ loop: true, align: "start" }}
+          className="h-full"
         >
-          <div className="absolute inset-0 bg-primary/70 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent" />
-        </div>
+          <CarouselContent className="h-full">
+            {heroSlides.map((slide) => (
+              <CarouselItem key={slide.title} className="h-[85vh]">
+                <div className="relative h-full">
+                  <div
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{ backgroundImage: `url('${slide.imageUrl}')` }}
+                  >
+                    <div className="absolute inset-0 bg-primary/60 mix-blend-multiply" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/25 to-transparent" />
+                  </div>
 
-        <div className="relative z-10 container mx-auto px-4 text-center text-white space-y-8 fade-in-up">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight leading-tight">
-            Knowledge for a <br />
-            <span className="text-secondary">Changing World</span>
-          </h1>
-          <p className="text-xl md:text-2xl max-w-2xl mx-auto text-gray-200 font-light">
-            Join a community of scholars dedicated to excellence, innovation, and global impact.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
-            <Link href="/admissions">
-              <Button size="lg" className="bg-secondary text-primary hover:bg-white hover:text-primary font-bold px-8 h-14 text-lg">
-                Start Your Journey
-              </Button>
-            </Link>
-            <Link href="/academics">
-              <Button variant="outline" size="lg" className="text-white border-white hover:bg-white/20 px-8 h-14 text-lg">
-                Explore Programs
-              </Button>
-            </Link>
-          </div>
-        </div>
+                  <div className="relative z-10 h-full container mx-auto px-4 flex items-end pb-12 md:pb-16">
+                    <div className="w-full grid md:grid-cols-12 gap-8 items-end">
+                      {/* Left content panel (requested "carousel-content row align-items-end") */}
+                      <div
+                        className={cn(
+                          "carousel-content row align-items-end",
+                          "md:col-span-5 lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 md:p-7 text-white shadow-2xl"
+                        )}
+                      >
+                        <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-secondary font-semibold">
+                          <span className="h-2 w-2 rounded-full bg-secondary" />
+                          {slide.kicker}
+                        </div>
+                        <h1 className="mt-4 text-3xl md:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-tight text-white">
+                          {slide.title.split(" ").slice(0, 2).join(" ")}{" "}
+                          <span className="text-secondary">
+                            {slide.title.split(" ").slice(2).join(" ")}
+                          </span>
+                        </h1>
+                        <p className="mt-4 text-base md:text-lg text-gray-200 leading-relaxed">
+                          {slide.subtitle}
+                        </p>
+                        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                          <Link href={slide.ctaPrimary.href}>
+                            <Button
+                              size="lg"
+                              className="w-full sm:w-auto bg-secondary text-primary hover:bg-white hover:text-primary font-bold px-7 h-12"
+                            >
+                              {slide.ctaPrimary.label}
+                            </Button>
+                          </Link>
+                          <Link href={slide.ctaSecondary.href}>
+                            <Button
+                              variant="outline"
+                              size="lg"
+                              className="w-full sm:w-auto text-white border-white/60 hover:bg-white/10 px-7 h-12"
+                            >
+                              {slide.ctaSecondary.label}
+                            </Button>
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Right: subtle slide indicator / space for future */}
+                      <div className="hidden md:block md:col-span-7 lg:col-span-8">
+                        <div className="flex justify-end">
+                          <div className="bg-black/20 backdrop-blur border border-white/10 rounded-full px-4 py-2 text-white/90 text-xs">
+                            Swipe / Drag for more
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
       </section>
+
+      {/* Floating Buttons (right side) */}
+      <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden sm:flex flex-col gap-3">
+        <button
+          type="button"
+          className="px-4 py-3 rounded-full bg-secondary text-primary font-bold shadow-lg hover:bg-white transition-colors text-sm"
+        >
+          Admission Enquiry
+        </button>
+        <button
+          type="button"
+          className="px-4 py-3 rounded-full bg-primary text-white font-bold shadow-lg border border-secondary/30 hover:bg-primary/90 transition-colors text-sm"
+        >
+          Apply Now
+        </button>
+      </div>
 
       {/* Stats Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <StatCard icon={Users} number="12:1" label="Student-Faculty Ratio" />
-            <StatCard icon={BookOpen} number="120+" label="Academic Programs" />
-            <StatCard icon={Globe} number="85" label="Countries Represented" />
-            <StatCard icon={Award} number="#5" label="Regional Ranking" />
+            <StatCard icon={Users} number="25,000+" label="Total Strength" />
+            <StatCard icon={School} number="1,250+" label="Faculty Strength" />
+            <StatCard icon={BookOpen} number="120+" label="Programs" />
+            <StatCard icon={Award} number="98%" label="Placements (Top Cos.)" />
+          </div>
+        </div>
+      </section>
+
+      {/* Accreditation & Affiliation */}
+      <section className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="flex items-end justify-between gap-6 mb-8">
+            <SectionHeader
+              title="Accreditation & Affiliation"
+              subtitle="A quick look at the recognitions and affiliations that reinforce our commitment to quality education."
+              className="mb-0"
+            />
+          </div>
+
+          <div className="marquee rounded-xl border bg-white">
+            <div className="marquee-track py-6 px-6 gap-8">
+              {Array.from({ length: 2 }).map((_, dupIdx) => (
+                <div key={dupIdx} className="flex items-center gap-8">
+                  <AccreditationPill label="NAAC A++" />
+                  <AccreditationPill label="NBA" />
+                  <AccreditationPill label="AICTE" />
+                  <AccreditationPill label="UGC" />
+                  <AccreditationPill label="NIRF" />
+                  <AccreditationPill label="QS Rankings" />
+                  <AccreditationPill label="ISO Certified" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground mt-3">
+            Tip: hover to pause.
+          </p>
+        </div>
+      </section>
+
+      {/* Campus / Infrastructure */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+            <SectionHeader
+              title="Campus & Infrastructure"
+              subtitle="A sneak-peek into facilities designed for learning, research, community, and well-being."
+              className="mb-0"
+            />
+            <Link href="/campus-life">
+              <Button variant="outline" className="w-fit">
+                Explore Campus Life <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <FacilityCard
+              icon={Building2}
+              title="Smart Classrooms"
+              description="Modern teaching spaces with hybrid-ready audio/visual."
+            />
+            <FacilityCard
+              icon={Microscope}
+              title="Advanced Labs"
+              description="Hands-on, research-driven labs for core disciplines."
+            />
+            <FacilityCard
+              icon={Library}
+              title="Library & E-Resources"
+              description="Extensive collections, journals, and digital access."
+            />
+            <FacilityCard
+              icon={Dumbbell}
+              title="Sports & Wellness"
+              description="Fitness, recreation, and student well-being facilities."
+            />
+            <FacilityCard
+              icon={Wifi}
+              title="Connected Campus"
+              description="High-speed Wi‑Fi and secure digital services campus-wide."
+            />
+            <FacilityCard
+              icon={Globe}
+              title="International Exposure"
+              description="Collaborations, guest lectures, and global opportunities."
+            />
           </div>
         </div>
       </section>
@@ -179,6 +382,43 @@ function StatCard({ icon: Icon, number, label }: { icon: any, number: string, la
       </div>
       <div className="text-4xl font-serif font-bold text-primary mb-2">{number}</div>
       <div className="text-muted-foreground font-medium uppercase tracking-wide text-xs">{label}</div>
+    </div>
+  );
+}
+
+function AccreditationPill({ label }: { label: string }) {
+  return (
+    <div className="shrink-0 rounded-full border border-border bg-white px-5 py-3 shadow-sm">
+      <div className="flex items-center gap-3">
+        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary text-secondary font-bold">
+          {label.slice(0, 2).toUpperCase()}
+        </span>
+        <div className="font-semibold text-primary">{label}</div>
+      </div>
+    </div>
+  );
+}
+
+function FacilityCard({
+  icon: Icon,
+  title,
+  description,
+}: {
+  icon: any;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="group rounded-xl border border-border bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
+      <div className="flex items-start gap-4">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/5 text-primary group-hover:bg-primary group-hover:text-secondary transition-colors">
+          <Icon className="h-6 w-6" />
+        </div>
+        <div className="space-y-1">
+          <h3 className="text-lg font-serif font-bold">{title}</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,12 +1,13 @@
 import { Link, useLocation } from "wouter";
 import { Menu, X, GraduationCap } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const [scrolled, setScrolled] = useState(false);
 
   const links = [
     { href: "/", label: "Home" },
@@ -17,8 +18,27 @@ export default function Navigation() {
     { href: "/contact", label: "Contact" },
   ];
 
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isHome = location === "/";
+  const isTransparent = useMemo(() => isHome && !scrolled, [isHome, scrolled]);
+
   return (
-    <nav className="sticky top-0 z-50 w-full bg-primary text-white shadow-lg border-b border-secondary/20">
+    <nav
+      className={cn(
+        "fixed top-0 z-50 w-full text-white transition-colors duration-300",
+        isTransparent
+          ? "bg-transparent"
+          : "bg-primary/95 backdrop-blur supports-[backdrop-filter]:bg-primary/80 shadow-lg border-b border-secondary/20"
+      )}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           <Link href="/" className="flex items-center space-x-3 group">

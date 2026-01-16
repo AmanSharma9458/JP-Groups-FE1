@@ -17,7 +17,7 @@ function Router() {
   return (
     <div className="flex flex-col min-h-screen font-sans">
       <Navigation />
-      <main className="flex-grow">
+      <main className="flex-grow pt-20">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/academics" component={Academics} />
