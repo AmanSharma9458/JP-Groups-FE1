@@ -266,22 +266,28 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
-            {[
-              { name: "TCS", domain: "tcs.com" },
-              { name: "Infosys", domain: "infosys.com" },
-              { name: "Wipro", domain: "wipro.com" },
-              { name: "Accenture", domain: "accenture.com" },
-              { name: "Microsoft", domain: "microsoft.com" },
-              { name: "Google", domain: "google.com" },
-              { name: "Amazon", domain: "amazon.com" },
-              { name: "IBM", domain: "ibm.com" },
-              { name: "Cognizant", domain: "cognizant.com" },
-              { name: "Capgemini", domain: "capgemini.com" },
-              { name: "Tech Mahindra", domain: "techmahindra.com" },
-              { name: "HCL", domain: "hcl.com" },
-            ].map((company) => (
-              <CompanyLogoCard key={company.name} name={company.name} domain={company.domain} />
-            ))}
+          {[
+  { name: "TCS", domain: "tcs.com", iconSlug: "tcs" },
+  { name: "Infosys", domain: "infosys.com", iconSlug: "infosys" },
+  { name: "Wipro", domain: "wipro.com", iconSlug: "wipro" },
+  { name: "Accenture", domain: "accenture.com", iconSlug: "accenture" },
+  { name: "Microsoft", domain: "microsoft.com", iconSlug: "microsoft" },
+  { name: "Google", domain: "google.com", iconSlug: "google" },
+  { name: "Amazon", domain: "amazon.com", iconSlug: "amazon" },
+  { name: "IBM", domain: "ibm.com", iconSlug: "ibm" },
+  { name: "Cognizant", domain: "cognizant.com", iconSlug: "cognizant" },
+  { name: "Capgemini", domain: "capgemini.com", iconSlug: "capgemini" },
+  { name: "Tech Mahindra", domain: "techmahindra.com", iconSlug: "techmahindra" },
+  { name: "HCL", domain: "hcl.com", iconSlug: "hcl" },
+].map((company) => (
+  <CompanyLogoCard
+    key={company.name}
+    name={company.name}
+    domain={company.domain}
+    iconSlug={company.iconSlug}
+  />
+))}
+
           </div>
         </div>
       </section>
@@ -617,30 +623,57 @@ function AnimatedStatCard({
 }
 
 // Company Logo Card Component
-function CompanyLogoCard({ name, domain }: { name: string; domain: string }) {
-  const [imageError, setImageError] = useState(false);
-  const logoUrl = `https://logo.clearbit.com/${domain}`;
+function CompanyLogoCard({
+  name,
+  domain,
+  iconSlug,
+}: {
+  name: string;
+  domain: string;
+  iconSlug?: string;
+}) {
+  const sources = [
+    iconSlug ? `https://cdn.simpleicons.org/${iconSlug}` : null,
+    `https://logo.clearbit.com/${domain}`,
+    `https://www.google.com/s2/favicons?domain=${domain}&sz=128`,
+  ].filter(Boolean) as string[];
+
+  const [srcIndex, setSrcIndex] = useState(0);
+  const [failed, setFailed] = useState(false);
+
+  const src = sources[srcIndex];
 
   return (
-    <div className="group relative aspect-square bg-white border border-border rounded-lg p-4 flex items-center justify-center hover:shadow-lg transition-all duration-300 hover:border-primary/30 overflow-hidden">
-      {!imageError ? (
+    <div className="group relative aspect-square rounded-xl border border-border bg-white p-4 flex items-center justify-center shadow-sm hover:shadow-lg transition-all duration-300">
+      {!failed ? (
         <img
-          src={logoUrl}
+          src={src}
           alt={name}
-          className="w-full h-full object-contain p-2 grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100"
-          onError={() => setImageError(true)}
+          className={cn(
+            "w-full h-full object-contain",
+            "p-4",
+            "opacity-90 group-hover:opacity-100 transition-opacity"
+          )}
+          onError={() => {
+            const next = srcIndex + 1;
+            if (next < sources.length) setSrcIndex(next);
+            else setFailed(true);
+          }}
         />
       ) : (
-        <div className="text-center p-2">
-          <div className="text-sm md:text-base font-bold text-primary group-hover:text-secondary transition-colors">
+        <div className="text-center px-2">
+          <div className="text-sm md:text-base font-bold text-primary">
             {name}
           </div>
         </div>
       )}
-      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 rounded-lg transition-colors" />
+
+      {/* subtle hover background like the screenshot tiles */}
+      <div className="pointer-events-none absolute inset-0 rounded-xl bg-primary/0 group-hover:bg-primary/5 transition-colors" />
     </div>
   );
 }
+
 
 // Activity Card Component
 function ActivityCard({
