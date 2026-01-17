@@ -76,7 +76,7 @@ export default function Admissions() {
           {/* Main Info */}
           <div className="lg:col-span-2 space-y-8">
             <div className="bg-white p-8 rounded-2xl shadow-lg">
-              <SectionHeader title="Application Process" subtitle="Your journey to Kingsbridge starts here." />
+              <SectionHeader title="Application Process" subtitle="Your journey to JP Group starts here." />
               
               <div className="space-y-8">
                 <Step 

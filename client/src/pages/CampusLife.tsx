@@ -14,7 +14,7 @@ export default function CampusLife() {
         />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 text-center text-white p-4 fade-in-up">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">Life at Kingsbridge</h1>
+          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">Life at JP Group</h1>
           <p className="text-xl md:text-2xl max-w-2xl mx-auto font-light">
             More than a campus. It's a community where you belong.
           </p>
@@ -100,7 +100,7 @@ export default function CampusLife() {
               </div>
               <h3 className="text-3xl font-serif font-bold text-primary">Athletics & Recreation</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Cheer on the Kingsbridge Knights or join an intramural league. 
+                Cheer on the JP Group Knights or join an intramural league. 
                 Our state-of-the-art fitness center and athletic fields are open to all students.
               </p>
             </div>

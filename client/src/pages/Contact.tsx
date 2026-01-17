@@ -104,8 +104,8 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-gray-900">Email</h4>
                     <p className="text-muted-foreground text-sm">
-                      info@kingsbridge.edu<br />
-                      admissions@kingsbridge.edu
+                      info@jpgroup.edu<br />
+                      admissions@jpgroup.edu
                     </p>
                   </div>
                 </div>

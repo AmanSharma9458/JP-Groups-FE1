@@ -47,7 +47,7 @@ export default function Navigation() {
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold font-serif tracking-wide text-white">
-                Kingsbridge
+                JP Group
               </span>
               <span className="text-xs uppercase tracking-[0.2em] text-secondary">
                 University

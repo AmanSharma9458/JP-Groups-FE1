@@ -24,6 +24,8 @@ import {
   Palette,
   Trophy,
   Users2,
+  ChevronRight,
+  MessageCircle,
 } from "lucide-react";
 import { format } from "date-fns";
 import { Carousel, CarouselApi, CarouselContent, CarouselItem } from "@/components/ui/carousel";
@@ -33,6 +35,7 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   const { data: newsItems, isLoading } = useNews();
   const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const heroSlides = useMemo(
     () => [
@@ -78,6 +81,18 @@ export default function Home() {
     return () => window.clearInterval(interval);
   }, [carouselApi]);
 
+  useEffect(() => {
+    if (!carouselApi) return;
+    const onSelect = () => {
+      setCurrentSlide(carouselApi.selectedScrollSnap());
+    };
+    carouselApi.on("select", onSelect);
+    onSelect();
+    return () => {
+      carouselApi.off("select", onSelect);
+    };
+  }, [carouselApi]);
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
@@ -88,7 +103,7 @@ export default function Home() {
           className="h-full"
         >
           <CarouselContent className="h-full">
-            {heroSlides.map((slide) => (
+            {heroSlides.map((slide, index) => (
               <CarouselItem key={slide.title} className="h-[85vh]">
                 <div className="relative h-full">
                   <div
@@ -101,7 +116,7 @@ export default function Home() {
 
                   <div className="relative z-10 h-full container mx-auto px-4 flex items-end pb-12 md:pb-16">
                     <div className="w-full grid md:grid-cols-12 gap-8 items-end">
-                      {/* Left content panel (requested "carousel-content row align-items-end") */}
+                      {/* Left content panel */}
                       <div
                         className={cn(
                           "carousel-content row align-items-end",
@@ -142,12 +157,16 @@ export default function Home() {
                         </div>
                       </div>
 
-                      {/* Right: subtle slide indicator / space for future */}
+                      {/* Right: Transparent arrow */}
                       <div className="hidden md:block md:col-span-7 lg:col-span-8">
                         <div className="flex justify-end">
-                          <div className="bg-black/20 backdrop-blur border border-white/10 rounded-full px-4 py-2 text-white/90 text-xs">
-                            Swipe / Drag for more
-                          </div>
+                          <button
+                            onClick={() => carouselApi?.scrollNext()}
+                            className="group flex items-center justify-center w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all"
+                            aria-label="Next slide"
+                          >
+                            <ChevronRight className="h-6 w-6 text-white/80 group-hover:text-white" />
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -157,19 +176,47 @@ export default function Home() {
             ))}
           </CarouselContent>
         </Carousel>
+
+        {/* Banner Dots - Bottom Center */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {heroSlides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => carouselApi?.scrollTo(index)}
+              className={cn(
+                "w-2.5 h-2.5 rounded-full transition-all duration-300",
+                currentSlide === index
+                  ? "bg-secondary w-8"
+                  : "bg-white/50 hover:bg-white/70"
+              )}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
       </section>
 
       {/* Floating Buttons (right side) - Vertical Tab Style */}
       <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 hidden sm:flex flex-col gap-0">
         <FloatingTabButton
-          label="Admission Enquiry"
+          label="ADMISSION ENQUIRY"
           href="/contact"
         />
         <FloatingTabButton
-          label="Apply Now"
+          label="APPLY NOW"
           href="/admissions"
         />
       </div>
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href="https://wa.me/1234567890"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 animate-bounce hover:scale-110"
+        aria-label="Contact us on WhatsApp"
+      >
+        <MessageCircle className="h-7 w-7 text-white" />
+      </a>
 
       {/* Animated Statistics Section */}
       <section className="py-20 bg-gradient-to-b from-white to-muted/30">
@@ -232,20 +279,20 @@ export default function Home() {
             <div className="marquee-track py-6 px-6 gap-8">
               {Array.from({ length: 2 }).map((_, dupIdx) => (
                 <div key={dupIdx} className="flex items-center gap-8">
-                  <AccreditationPill label="NAAC A++" />
-                  <AccreditationPill label="NBA" />
-                  <AccreditationPill label="AICTE" />
-                  <AccreditationPill label="UGC" />
-                  <AccreditationPill label="NIRF" />
-                  <AccreditationPill label="QS Rankings" />
-                  <AccreditationPill label="ISO Certified" />
+                  <AccreditationPill label="NAAC A++" logo="https://www.naac.gov.in/images/naac-logo.png" />
+                  <AccreditationPill label="NBA" logo="https://www.nbaind.org/images/nba-logo.png" />
+                  <AccreditationPill label="AICTE" logo="https://www.aicte-india.org/sites/default/files/aicte-logo.png" />
+                  <AccreditationPill label="UGC" logo="https://www.ugc.gov.in/images/ugc-logo.png" />
+                  <AccreditationPill label="NIRF" logo="https://www.nirfindia.org/images/nirf-logo.png" />
+                  <AccreditationPill label="QS Rankings" logo="https://www.topuniversities.com/sites/default/files/qs-logo.png" />
+                  <AccreditationPill label="ISO Certified" logo="https://www.iso.org/files/live/sites/isoorg/files/the_iso_logo/En/logo-iso-en.svg" />
                 </div>
               ))}
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-3">
+          {/* <p className="text-xs text-muted-foreground mt-3">
             Tip: hover to pause.
-          </p>
+          </p> */}
         </div>
       </section>
 
@@ -266,28 +313,27 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
-          {[
-  { name: "TCS", domain: "tcs.com", iconSlug: "tcs" },
-  { name: "Infosys", domain: "infosys.com", iconSlug: "infosys" },
-  { name: "Wipro", domain: "wipro.com", iconSlug: "wipro" },
-  { name: "Accenture", domain: "accenture.com", iconSlug: "accenture" },
-  { name: "Microsoft", domain: "microsoft.com", iconSlug: "microsoft" },
-  { name: "Google", domain: "google.com", iconSlug: "google" },
-  { name: "Amazon", domain: "amazon.com", iconSlug: "amazon" },
-  { name: "IBM", domain: "ibm.com", iconSlug: "ibm" },
-  { name: "Cognizant", domain: "cognizant.com", iconSlug: "cognizant" },
-  { name: "Capgemini", domain: "capgemini.com", iconSlug: "capgemini" },
-  { name: "Tech Mahindra", domain: "techmahindra.com", iconSlug: "techmahindra" },
-  { name: "HCL", domain: "hcl.com", iconSlug: "hcl" },
-].map((company) => (
-  <CompanyLogoCard
-    key={company.name}
-    name={company.name}
-    domain={company.domain}
-    iconSlug={company.iconSlug}
-  />
-))}
-
+            {[
+              { name: "TCS", domain: "tcs.com", src: "/tcslogo.avif" },
+              { name: "Infosys", domain: "infosys.com" ,src: "/Infosys.png"},
+              { name: "Wipro", domain: "wipro.com" },
+              { name: "Accenture", domain: "accenture.com" },
+              { name: "Microsoft", domain: "microsoft.com" },
+              { name: "Google", domain: "google.com" },
+              { name: "Amazon", domain: "amazon.com" },
+              { name: "IBM", domain: "ibm.com" },
+              { name: "Cognizant", domain: "cognizant.com" },
+              { name: "Capgemini", domain: "capgemini.com" },
+              { name: "Tech Mahindra", domain: "techmahindra.com" },
+              { name: "HCL", domain: "hcl.com" },
+            ].map((company) => (
+              <CompanyLogoCard
+                key={company.name}
+                name={company.name}
+                domain={company.domain}
+                src={(company as any).src}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -313,25 +359,41 @@ export default function Home() {
               icon={Trophy}
               title="Sports & Competitions"
               description="Annual sports meet, inter-college tournaments, and fitness programs"
-              imageUrl="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800&auto=format&fit=crop"
+              images={[
+                "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=800&auto=format&fit=crop",
+              ]}
             />
             <ActivityCard
               icon={Music}
               title="Cultural Events"
               description="Music festivals, dance performances, drama, and cultural celebrations"
-              imageUrl="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800&auto=format&fit=crop"
+              images={[
+                "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1501281668745-7b3c3e3e3b3b?q=80&w=800&auto=format&fit=crop",
+              ]}
             />
             <ActivityCard
               icon={Palette}
               title="Arts & Exhibitions"
               description="Art galleries, photography contests, and creative showcases"
-              imageUrl="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=800&auto=format&fit=crop"
+              images={[
+                "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?q=80&w=800&auto=format&fit=crop",
+              ]}
             />
             <ActivityCard
               icon={Users2}
               title="Student Clubs"
               description="Tech clubs, debate society, entrepreneurship cell, and more"
-              imageUrl="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop"
+              images={[
+                "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800&auto=format&fit=crop",
+              ]}
             />
           </div>
         </div>
@@ -388,29 +450,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* President's Message */}
+      {/* Dean's Message */}
       <section className="py-24 bg-muted/30">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            <div className="lg:w-1/2 relative">
-              <div className="absolute -top-4 -left-4 w-24 h-24 bg-secondary/20 rounded-full blur-2xl" />
-              {/* Mature academic portrait */}
+          <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-16">
+            <div className="lg:w-2/5 xl:w-2/5 relative flex-shrink-0">
+              <div className="absolute -top-4 -left-4 w-32 h-32 bg-secondary/20 rounded-full blur-2xl" />
               <img 
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" 
-                alt="University President" 
-                className="rounded-lg shadow-2xl relative z-10 w-full max-w-md mx-auto"
+                src="/professor.jpeg" 
+                alt="University Dean" 
+                className="rounded-lg shadow-2xl relative z-10 w-full max-w-lg object-cover aspect-[3/4]"
               />
               <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-lg shadow-xl border-l-4 border-secondary max-w-xs hidden md:block z-20">
-                <p className="font-serif font-bold text-primary">Dr. Eleanor Sterling</p>
-                <p className="text-sm text-muted-foreground">President</p>
+                <p className="font-serif font-bold text-primary">Dr. John Smith</p>
+                <p className="text-sm text-muted-foreground">Dean</p>
               </div>
             </div>
-            <div className="lg:w-1/2 space-y-6">
+            <div className="lg:w-3/5 xl:w-3/5 space-y-6 flex-shrink">
               <SectionHeader 
-                title="Welcome from the President" 
-                subtitle="At Kingsbridge, we believe education is not just about acquiring knowledge, but about shaping character and fostering a spirit of inquiry that lasts a lifetime."
+                title="Welcome from the Dean" 
+                subtitle="At JP Group, we believe education is not just about acquiring knowledge, but about shaping character and fostering a spirit of inquiry that lasts a lifetime."
               />
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-lg">
                 Our historic campus has been a beacon of learning for over a century. Today, we continue that tradition by embracing innovation while honoring our roots. We invite you to explore what makes our community unique—from our world-class faculty to our diverse student body.
               </p>
               <Button variant="link" className="text-primary font-bold p-0 h-auto hover:text-secondary transition-colors">
@@ -441,12 +502,21 @@ export default function Home() {
             <div className="grid md:grid-cols-3 gap-8">
               {newsItems?.slice(0, 3).map((item) => (
                 <div key={item.id} className="group bg-white rounded-xl overflow-hidden shadow-lg border border-border hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative h-48 overflow-hidden bg-muted">
+                    {item.imageUrl ? (
                     <img 
                       src={item.imageUrl} 
                       alt={item.title} 
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop";
+                        }}
                     />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                        <Calendar className="h-16 w-16 text-primary/40" />
+                      </div>
+                    )}
                     <div className="absolute top-4 left-4 bg-secondary text-primary px-3 py-1 text-xs font-bold uppercase tracking-wider rounded">
                       {item.category}
                     </div>
@@ -481,7 +551,7 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6">Ready to Define Your Future?</h2>
           <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            Applications for the Fall 2025 semester are now open. Join a legacy of excellence.
+            Applications for the Fall 2026 semester are now open. Join a legacy of excellence.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link href="/admissions">
@@ -513,18 +583,18 @@ function FloatingTabButton({
     <Link href={href}>
       <div
         className={cn(
-          "flex items-center justify-center",
-          "w-12 h-36 cursor-pointer",
+          "group flex items-center justify-center",
+          "w-14 h-44 cursor-pointer",
           "bg-secondary text-primary",
-          "rounded-l-md shadow-md hover:shadow-lg transition-shadow"
+          "rounded-l-lg shadow-lg hover:shadow-xl transition-all duration-300",
+          "hover:w-16"
         )}
       >
         <span
-          className="font-bold text-[11px] uppercase tracking-widest"
+          className="font-bold text-[11px] uppercase tracking-[0.15em] leading-tight"
           style={{
             writingMode: "vertical-rl",
             textOrientation: "upright",
-            transform: "rotate(180deg)",
           }}
         >
           {label}
@@ -626,75 +696,96 @@ function AnimatedStatCard({
 function CompanyLogoCard({
   name,
   domain,
-  iconSlug,
+  src,
 }: {
   name: string;
   domain: string;
-  iconSlug?: string;
+  src?: string;
 }) {
-  const sources = [
-    iconSlug ? `https://cdn.simpleicons.org/${iconSlug}` : null,
-    `https://logo.clearbit.com/${domain}`,
-    `https://www.google.com/s2/favicons?domain=${domain}&sz=128`,
-  ].filter(Boolean) as string[];
+  const [imageError, setImageError] = useState(false);
+  const [currentSrc, setCurrentSrc] = useState<string | null>(src || null);
 
-  const [srcIndex, setSrcIndex] = useState(0);
-  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (src) {
+      setCurrentSrc(src);
+    } else {
+      setCurrentSrc(`https://logo.clearbit.com/${domain}?size=256`);
+    }
+  }, [src, domain]);
 
-  const src = sources[srcIndex];
+  const handleError = () => {
+    if (currentSrc === src) {
+      // If local image fails, try clearbit
+      setCurrentSrc(`https://logo.clearbit.com/${domain}?size=256`);
+    } else {
+      // If both fail, show text
+      setImageError(true);
+    }
+  };
 
   return (
-    <div className="group relative aspect-square rounded-xl border border-border bg-white p-4 flex items-center justify-center shadow-sm hover:shadow-lg transition-all duration-300">
-      {!failed ? (
+    <div className="group relative aspect-square rounded-xl border border-border bg-white p-4 flex items-center justify-center shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+      {!imageError && currentSrc ? (
         <img
-          src={src}
+          src={currentSrc}
           alt={name}
-          className={cn(
-            "w-full h-full object-contain",
-            "p-4",
-            "opacity-90 group-hover:opacity-100 transition-opacity"
-          )}
-          onError={() => {
-            const next = srcIndex + 1;
-            if (next < sources.length) setSrcIndex(next);
-            else setFailed(true);
-          }}
+          className="w-full h-full object-contain p-3 grayscale group-hover:grayscale-0 transition-all duration-300 opacity-90 group-hover:opacity-100"
+          onError={handleError}
         />
       ) : (
         <div className="text-center px-2">
-          <div className="text-sm md:text-base font-bold text-primary">
+          <div className="text-sm md:text-base font-bold text-primary group-hover:text-secondary transition-colors">
             {name}
           </div>
         </div>
       )}
-
-      {/* subtle hover background like the screenshot tiles */}
       <div className="pointer-events-none absolute inset-0 rounded-xl bg-primary/0 group-hover:bg-primary/5 transition-colors" />
     </div>
   );
 }
 
-
-// Activity Card Component
+// Activity Card Component with Image Carousel
 function ActivityCard({
   icon: Icon,
   title,
   description,
-  imageUrl,
+  images,
 }: {
   icon: any;
   title: string;
   description: string;
-  imageUrl: string;
+  images: string[];
 }) {
+  const [activityCarouselApi, setActivityCarouselApi] = useState<CarouselApi | null>(null);
+
+  useEffect(() => {
+    if (!activityCarouselApi) return;
+    const interval = window.setInterval(() => {
+      activityCarouselApi.scrollNext();
+    }, 4000);
+    return () => window.clearInterval(interval);
+  }, [activityCarouselApi]);
+
   return (
     <div className="group relative rounded-xl overflow-hidden border border-border bg-white shadow-sm hover:shadow-lg transition-all duration-300">
       <div className="relative h-48 overflow-hidden">
-        <img
-          src={imageUrl}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        />
+        <Carousel
+          setApi={setActivityCarouselApi}
+          opts={{ loop: true, align: "start" }}
+          className="h-full"
+        >
+          <CarouselContent className="h-full">
+            {images.map((imageUrl, index) => (
+              <CarouselItem key={index} className="h-48">
+                <img
+                  src={imageUrl}
+                  alt={`${title} ${index + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
         <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
         <div className="absolute top-4 left-4">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-white/20 backdrop-blur-sm text-white">
@@ -714,15 +805,41 @@ function ActivityCard({
   );
 }
 
-function AccreditationPill({ label }: { label: string }) {
+function AccreditationPill({ label, logo }: { label: string; logo?: string }) {
+  const [logoError, setLogoError] = useState(false);
+  const [currentLogo, setCurrentLogo] = useState<string | null>(logo || null);
+
+  // Try multiple logo sources
+  const logoSources = [
+    logo,
+    `https://logo.clearbit.com/${label.toLowerCase().replace(/\s+/g, '')}.org`,
+    `https://www.google.com/s2/favicons?domain=${label.toLowerCase().replace(/\s+/g, '')}.org&sz=64`,
+  ].filter(Boolean) as string[];
+
+  const handleError = () => {
+    const currentIndex = logoSources.indexOf(currentLogo || '');
+    if (currentIndex < logoSources.length - 1) {
+      setCurrentLogo(logoSources[currentIndex + 1]);
+    } else {
+      setLogoError(true);
+    }
+  };
+
   return (
-    <div className="shrink-0 rounded-full border border-border bg-white px-5 py-3 shadow-sm">
-      <div className="flex items-center gap-3">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary text-secondary font-bold">
-          {label.slice(0, 2).toUpperCase()}
+    <div className="shrink-0 rounded-full border border-border bg-white px-5 py-3 shadow-sm flex items-center gap-3 min-w-[140px]">
+      {!logoError && currentLogo ? (
+        <img
+          src={currentLogo}
+          alt={label}
+          className="h-10 w-10 object-contain rounded-full flex-shrink-0"
+          onError={handleError}
+        />
+      ) : (
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-secondary font-bold text-xs flex-shrink-0">
+          {label.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
         </span>
-        <div className="font-semibold text-primary">{label}</div>
-      </div>
+      )}
+      <div className="font-semibold text-primary text-sm whitespace-nowrap">{label}</div>
     </div>
   );
 }

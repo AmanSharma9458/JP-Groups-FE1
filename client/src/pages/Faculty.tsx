@@ -47,7 +47,7 @@ export default function Faculty() {
                     </p>
                     <p className="flex items-center">
                       <Mail className="h-4 w-4 mr-2 text-muted-foreground" />
-                      {member.name.split(' ')[0].toLowerCase()}.{member.name.split(' ')[1].toLowerCase()}@kingsbridge.edu
+                      {member.name.split(' ')[0].toLowerCase()}.{member.name.split(' ')[1].toLowerCase()}@jpgroup.edu
                     </p>
                   </div>
 
