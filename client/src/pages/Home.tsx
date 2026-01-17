@@ -196,16 +196,13 @@ export default function Home() {
       </section>
 
       {/* Floating Buttons (right side) - Vertical Tab Style */}
-      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 hidden sm:flex flex-col gap-0">
-        <FloatingTabButton
-          label="ADMISSION ENQUIRY"
-          href="/contact"
-        />
-        <FloatingTabButton
-          label="APPLY NOW"
-          href="/admissions"
-        />
-      </div>
+      {/* Floating Buttons (right side) - VIT style */}
+{/* Floating Buttons (right side) - VIT style */}
+{/* Floating Buttons (right side) - VIT style */}
+<FloatingSideTabs />
+
+
+
 
       {/* WhatsApp Floating Button */}
       <a
@@ -572,6 +569,16 @@ export default function Home() {
 }
 
 // Floating Tab Button Component
+function FloatingSideTabs() {
+  return (
+    <div className="fixed right-2 top-1/2 -translate-y-1/2 z-[60] hidden sm:flex flex-col gap-4">
+      <FloatingTabButton label="ENQUIRY" href="/contact" />
+      {/* <FloatingTabButton label="ADMISSION ENQUIRY" href="/admissions" /> */}
+      <FloatingTabButton label="APPLY NOW" href="/admissions" />
+    </div>
+  );
+}
+
 function FloatingTabButton({
   label,
   href,
@@ -581,28 +588,42 @@ function FloatingTabButton({
 }) {
   return (
     <Link href={href}>
-      <div
-        className={cn(
-          "group flex items-center justify-center",
-          "w-14 h-44 cursor-pointer",
-          "bg-secondary text-primary",
-          "rounded-l-lg shadow-lg hover:shadow-xl transition-all duration-300",
-          "hover:w-16"
-        )}
+      <a
+        className="group block"
+        aria-label={label}
       >
-        <span
-          className="font-bold text-[11px] uppercase tracking-[0.15em] leading-tight"
-          style={{
-            writingMode: "vertical-rl",
-            textOrientation: "upright",
-          }}
+        <div
+          className={cn(
+            "flex items-center justify-center",
+            "w-12 h-36",
+            "bg-secondary text-primary",
+            "rounded-l-2xl",
+            "shadow-lg",
+            "border border-black/10",
+            "transition-all duration-200",
+            "group-hover:translate-x-[-2px] group-hover:shadow-xl"
+          )}
         >
-          {label}
-        </span>
-      </div>
+          <span
+            className="font-extrabold text-[11px] uppercase tracking-[0.35em]"
+            style={{
+              writingMode: "vertical-rl",
+              // IMPORTANT: do NOT set textOrientation: "upright"
+              // that is what makes letters stack one by one.
+              transform: "rotate(180deg)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {label}
+          </span>
+        </div>
+      </a>
     </Link>
   );
 }
+
+
+
 
 // Animated Stat Card Component
 function AnimatedStatCard({
