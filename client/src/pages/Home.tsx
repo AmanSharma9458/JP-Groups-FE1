@@ -369,7 +369,7 @@ export default function Home() {
               images={[
                 "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800&auto=format&fit=crop",
                 "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1501281668745-7b3c3e3e3b3b?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800&auto=format&fit=crop",
               ]}
             />
             <ActivityCard
@@ -379,7 +379,7 @@ export default function Home() {
               images={[
                 "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=800&auto=format&fit=crop",
                 "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop",
-                "https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?q=80&w=800&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=800&auto=format&fit=crop",
               ]}
             />
             <ActivityCard

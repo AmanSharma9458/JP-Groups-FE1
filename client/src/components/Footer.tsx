@@ -9,7 +9,7 @@ export default function Footer() {
           
           {/* Brand */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-serif font-bold text-white">JP Group University</h3>
+            <h3 className="text-2xl font-serif font-bold text-white">JP Group Of Institutions</h3>
             <p className="text-gray-300 text-sm leading-relaxed max-w-xs">
               Empowering the next generation of leaders through rigorous academics and a supportive community since 1895.
             </p>
@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-16 pt-8 text-center text-sm text-gray-400">
-          <p>&copy; {new Date().getFullYear()} JP Group University. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} JP Group Of Institutions. All rights reserved.</p>
         </div>
       </div>
     </footer>
