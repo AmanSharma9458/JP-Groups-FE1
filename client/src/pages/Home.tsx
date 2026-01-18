@@ -276,13 +276,13 @@ export default function Home() {
             <div className="marquee-track py-6 px-6 gap-8">
               {Array.from({ length: 2 }).map((_, dupIdx) => (
                 <div key={dupIdx} className="flex items-center gap-8">
-                  <AccreditationPill label="NAAC A++" logo="https://www.naac.gov.in/images/naac-logo.png" />
-                  <AccreditationPill label="NBA" logo="https://www.nbaind.org/images/nba-logo.png" />
-                  <AccreditationPill label="AICTE" logo="https://www.aicte-india.org/sites/default/files/aicte-logo.png" />
-                  <AccreditationPill label="UGC" logo="https://www.ugc.gov.in/images/ugc-logo.png" />
-                  <AccreditationPill label="NIRF" logo="https://www.nirfindia.org/images/nirf-logo.png" />
-                  <AccreditationPill label="QS Rankings" logo="https://www.topuniversities.com/sites/default/files/qs-logo.png" />
-                  <AccreditationPill label="ISO Certified" logo="https://www.iso.org/files/live/sites/isoorg/files/the_iso_logo/En/logo-iso-en.svg" />
+                  <AccreditationPill label="NAAC A++" logo="/GradeA.png" />
+                  <AccreditationPill label="NBA" logo="/NBA.png" />
+                  <AccreditationPill label="AICTE" logo="/AICTE.png" />
+                  <AccreditationPill label="AKTU" logo="AKTU.png" />
+                  <AccreditationPill label="NIRF" logo="/Nirf.png" />
+                  <AccreditationPill label="NAAC" logo="/NAAC.png" />
+                  <AccreditationPill label="ISO Certified" logo="/ISO.png" />
                 </div>
               ))}
             </div>
@@ -311,18 +311,18 @@ export default function Home() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
             {[
-              { name: "TCS", domain: "tcs.com", src: "/tcslogo.avif" },
+              { name: "TCS", domain: "tcs.com", src: "/TCS_Logo.svg" },
               { name: "Infosys", domain: "infosys.com" ,src: "/Infosys.png"},
-              { name: "Wipro", domain: "wipro.com" },
-              { name: "Accenture", domain: "accenture.com" },
-              { name: "Microsoft", domain: "microsoft.com" },
-              { name: "Google", domain: "google.com" },
-              { name: "Amazon", domain: "amazon.com" },
-              { name: "IBM", domain: "ibm.com" },
-              { name: "Cognizant", domain: "cognizant.com" },
-              { name: "Capgemini", domain: "capgemini.com" },
-              { name: "Tech Mahindra", domain: "techmahindra.com" },
-              { name: "HCL", domain: "hcl.com" },
+              { name: "Wipro", domain: "wipro.com" ,src: "/WiproLogo.svg" },
+              { name: "Accenture", domain: "accenture.com" ,src: "/Accenture_logo.svg" },
+              { name: "Microsoft", domain: "microsoft.com" ,src: "/Microsoft_logo.svg" },
+              { name: "Google", domain: "google.com" ,src: "/Google_Favicon_2025.svg"  },
+              { name: "Amazon", domain: "amazon.com" ,src: "/Amazon_logo.svg" },
+              { name: "IBM", domain: "ibm.com" ,src: "/IBM_rgb_logo.svg" },
+              { name: "Cognizant", domain: "cognizant.com" ,src: "/Cognizant_logo_2022.svg" },
+              { name: "Capgemini", domain: "capgemini.com" ,src: "/Capgemini_201x_logo.svg" },
+              { name: "Tech Mahindra", domain: "techmahindra.com" ,src: "/Tech_Mahindra_New_Logo.svg" },
+              { name: "HCL", domain: "hcl.com" ,src: "/HCL_Technologies_logo.svg" },
             ].map((company) => (
               <CompanyLogoCard
                 key={company.name}
@@ -745,12 +745,27 @@ function CompanyLogoCard({
   };
 
   return (
-    <div className="group relative aspect-square rounded-xl border border-border bg-white p-4 flex items-center justify-center shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+    <div
+      className={cn(
+        "group relative aspect-square rounded-xl border border-border bg-white p-4",
+        "flex items-center justify-center overflow-hidden",
+        "shadow-sm transition-all duration-300",
+        "hover:shadow-xl hover:-translate-y-1"
+      )}
+    >
+      {/* Hover glow */}
+      <div className="pointer-events-none absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300" />
+      <div className="pointer-events-none absolute -inset-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-2xl bg-secondary/20" />
+
       {!imageError && currentSrc ? (
         <img
           src={currentSrc}
           alt={name}
-          className="w-full h-full object-contain p-3 grayscale group-hover:grayscale-0 transition-all duration-300 opacity-90 group-hover:opacity-100"
+          className={cn(
+            "w-full h-full object-contain p-3",
+            "opacity-95 transition-all duration-300",
+            "group-hover:scale-110 group-hover:opacity-100"
+          )}
           onError={handleError}
         />
       ) : (
@@ -760,10 +775,10 @@ function CompanyLogoCard({
           </div>
         </div>
       )}
-      <div className="pointer-events-none absolute inset-0 rounded-xl bg-primary/0 group-hover:bg-primary/5 transition-colors" />
     </div>
   );
 }
+
 
 // Activity Card Component with Image Carousel
 function ActivityCard({
